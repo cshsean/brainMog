@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrainMog</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+    window.MathJax = {
+        tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+        }
+    };
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="app-container">
+    <div class="bg-blobs" aria-hidden="true">
+        <div class="blob blob-top"></div>
+        <div class="blob blob-bottom"></div>
+    </div>
+
+    <div class="layout-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="brand-title">BrainMog <span class="brand-accent"></span></h1>
+                <p class="brand-subtitle">Stop the Slop! Mog the Rot!</p>
+            </div>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <p class="stat-label">Brain Score</p>
+                    <p id="brainScore" class="stat-value">-</p>
+                    <div class="progress-bg">
+                        <div id="brainBar" class="progress-fill" style="width:50%"></div>
+                    </div>
+                    <div class="flex flex-col items-center mb-4 brain-rot-section">
+                        <img id="brainRankImg" src="" alt="Rank" class="w-20 h-20 rounded-lg object-cover border-2 border-orange-500 mb-2 shadow-lg">
+                        <p id="brainTagline" class="text-[10px] text-center font-bold uppercase tracking-tighter text-orange-400 px-2 italic"></p>
+                    </div>
+                </div>
+
+                <div class="stat-card-2">
+                    <p class="stat-label">Next Quiz</p>
+                    <p id="quizCountdown" class="stat-value-small">3 prompts away</p>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h2 class="session-title">Learning Session</h2>
+                <div id="status-dot" class="status-indicator">
+                    <span class="status-dot-pulse"></span> Backend Connected
+                </div>
+            </header>
+
+            <div id="chat-window" class="chat-display">
+                <div class="message-wrapper assistant-wrapper">
+                    <span class="message-label">Dr Mog</span>
+                    <div class="message-bubble assistant-bubble">
+                        <ul class="space-y-4 text-[13.5px] leading-relaxed text-gray-300">
+                <li class="flex items-start gap-3">
+                    <span class="flex-shrink-0">✅</span>
+                    <p><span class="font-bold text-white italic">Level Up:</span> Answer correctly to gain Brain Score and boost your rank.</p>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="flex-shrink-0">💀</span>
+                    <p><span class="font-bold text-white italic">Point Loss:</span> If you forgor the lore, your score drops. Don't end up cooked.</p>
+                </li>
+            </ul>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="input-area">
+                <div class="input-container">
+                    <textarea id="user-input" 
+                        rows="1"
+                        placeholder="Ask anything... but be ready to show your understanding after!" 
+                        class="chat-input"></textarea>
+                    
+                    <button id="send-btn" class="send-button" onclick="sendMessage()">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="send-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                        </svg>
+                    </button>
+                </div>
+                <button id="resume-quiz-btn" class="hidden fixed bottom-32 left-1/2 -translate-x-1/2 bg-orange-600 text-white px-6 py-2 rounded-full shadow-lg z-50 animate-bounce" onclick="expandQuiz()">
+                    Resume Quiz
+                </button>
+            </footer>
+        </main>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+</html>

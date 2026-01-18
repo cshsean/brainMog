@@ -1,0 +1,352 @@
+/* ==========================================================================
+    1. CORE LAYOUT & THEME (MIDNIGHT CHARCOAL)
+   ========================================================================== */
+:root {
+    --base-midnight: #1a1a1b; 
+    --surface-elevated: #242426;
+    
+    /* Sunset Range */
+    --red-500: #ef4444;
+    --pink-500: #ec4899;
+    --purple-500: #a855f7;
+    --orange-500: #f97316;
+    --amber-400: #fbbf24;
+    
+    --text-main: #f1f5f9;
+    --text-muted: #64748b;
+}
+
+.app-container {
+    background-color: var(--base-midnight);
+    color: var(--text-main);
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    position: relative;
+}
+
+#chat-window {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+}
+
+.layout-wrapper {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    position: relative;
+    z-index: 10;
+    overflow: hidden;
+}
+
+/* ==========================================================================
+    2. DECORATIVE ELEMENTS (SUNSET BLOBS)
+   ========================================================================== */
+/* .bg-blobs {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.blob {
+    position: absolute;
+    width: 35rem;
+    height: 35rem;
+    border-radius: 9999px;
+    filter: blur(120px);
+    opacity: 0.08;
+}
+
+.blob-top { top: -10%; left: 10%; background-color: var(--purple-500); }
+.blob-bottom { bottom: -10%; right: 10%; background-color: var(--orange-500); } */
+
+/* ==========================================================================
+    3. SIDEBAR
+   ========================================================================== */
+.sidebar {
+    width: 20rem;
+    background-color: rgba(30, 30, 32, 0.7); 
+    border-right: 1px solid rgba(255, 255, 255, 0.05); 
+    backdrop-filter: blur(20px);
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem 1.5rem;
+    flex-shrink: 0;
+}
+
+.brand-title { font-size: 2rem; font-weight: 800; color: #ffffff; letter-spacing: -0.01em; }
+.brand-accent { color: var(--pink-500); }
+.brand-subtitle { font-size: 0.9rem; color: var(--text-muted); }
+
+.stats-container { 
+    margin-top: 1rem; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 1rem; 
+    padding-bottom: 1rem; 
+}
+
+.stat-card {
+    background-color: rgba(255, 255, 255, 0.03);
+    padding: 1.25rem 1.25rem 0rem 1.25rem;
+    border-radius: 1.25rem;
+    border: 1px solid rgba(168, 85, 247, 0.2); 
+}
+
+.stat-card-2 {
+    background-color: rgba(255, 255, 255, 0.03);
+    padding: 1.25rem;
+    border-radius: 1.25rem;
+    border: 1px solid rgba(168, 85, 247, 0.2); 
+}
+
+.stat-label { font-size: 0.7rem; font-weight: 700; color: var(--orange-500); text-transform: uppercase; letter-spacing: 0.1em; }
+.stat-value { font-size: 2rem; font-weight: 800; line-height: 1; margin: 0.5rem 0; color: #ffffff; }
+.stat-value-small { font-size: 0.9rem; font-weight: 600; margin-top: 0.25rem; color: #cbd5e1; }
+
+.progress-bg { height: 0.45rem; background-color: rgba(0, 0, 0, 0.3); border-radius: 9999px; margin-top: 0.75rem; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(to right, var(--orange-500), var(--red-500), var(--pink-500)); border-radius: 9999px; }
+
+/* ==========================================================================
+    4. MAIN CONTENT & HEADER
+   ========================================================================== */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.main-header {
+    padding: 1rem 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background-color: rgba(26, 26, 27, 0.8);
+    backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.session-title { font-weight: 600; font-size: 1rem; color: #cbd5e1; }
+
+/* Fix: Backend Connected Text & Pulse */
+.status-indicator { 
+    display: flex; 
+    align-items: center; 
+    gap: 0.6rem; 
+    font-size: 0.75rem; 
+    font-weight: 600; 
+    color: var(--text-muted); 
+}
+
+.status-dot-pulse { 
+    width: 0.5rem; 
+    height: 0.5rem; 
+    background-color: #10b981; /* Emerald green */
+    border-radius: 50%; 
+    display: inline-block;
+    animation: pulse-glow 2s infinite; 
+}
+
+/* ==========================================================================
+    5. CHAT WINDOW & BUBBLES
+   ========================================================================== */
+.chat-display {
+    flex: 1;
+    overflow-y: auto;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    scrollbar-width: none;
+}
+
+.message-wrapper { display: flex; flex-direction: column; max-width: 80%; animation: fadeIn 0.4s ease forwards; }
+.assistant-wrapper { margin-right: auto; }
+.user-wrapper { margin-left: auto; align-items: flex-end; }
+.message-label { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.35rem; text-transform: uppercase; }
+
+.message-bubble { padding: 0.9rem 1.2rem; border-radius: 1.15rem; font-size: 0.95rem; line-height: 1.6; }
+.assistant-bubble { background-color: var(--surface-elevated); border: 1px solid rgba(255, 255, 255, 0.05); color: #e2e8f0; }
+.user-bubble { background: linear-gradient(135deg, var(--orange-500), var(--red-500), var(--pink-500)); color: #ffffff; }
+
+/* Table Formatting inside Dr Mog's Bubbles */
+.assistant-bubble table {
+    width: 100%;
+    margin: 1.5rem 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid #374151; /* gray-700 */
+    border-radius: 0.75rem;
+    overflow: hidden;
+}
+
+.assistant-bubble th {
+    background-color: #1f2937; /* gray-800 */
+    color: #fb923c; /* orange-400 */
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 2px solid #374151;
+}
+
+.assistant-bubble td {
+    padding: 1rem;
+    border-bottom: 1px solid #374151;
+    font-size: 0.85rem;
+    color: #d1d5db; /* gray-300 */
+    vertical-align: top;
+}
+
+.assistant-bubble tr:last-child td {
+    border-bottom: none;
+}
+
+.assistant-bubble pre {
+    background-color: #000000 !important;
+    border: 1px solid #374151;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    margin: 1rem 0;
+    overflow-x: auto;
+}
+
+.assistant-bubble code {
+    font-family: 'Fira Code', 'Courier New', monospace;
+    font-size: 0.85rem;
+    color: #f8fafc;
+}
+
+.assistant-bubble :not(pre) > code {
+    background: #374151;
+    padding: 0.2rem 0.4rem;
+    border-radius: 0.25rem;
+    color: #fb923c;
+}
+
+.assistant-bubble tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+/* Ensure Bold headers stand out */
+.assistant-bubble strong {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.assistant-bubble .mjx-container {
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-width: 100%;
+    padding: 0.5rem 0;
+}
+
+/* ==========================================================================
+    6. INPUT AREA & SEND BUTTON
+   ========================================================================== */
+.input-area { 
+    padding: 1.25rem 2rem 1.25rem; 
+    background-color: var(--base-midnight); 
+    border-top: 1px solid rgba(255, 255, 255, 0.05); 
+}
+
+.input-container { 
+    max-width: 48rem; 
+    margin: 0 auto; 
+    position: relative; 
+    display: flex;
+    align-items: center;
+}
+
+.chat-input {
+    width: 100%;
+    background-color: #222224;
+    color: #ffffff;
+    padding: 0.9rem 3.5rem 0.9rem 1.25rem;
+    border-radius: 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    outline: none;
+    resize: none;
+    min-height: 44px;
+    line-height: 1.4;
+}
+
+/* Fix: Send Button positioning & icon size */
+.send-button {
+    position: absolute;
+    right: 0.5rem;
+    /* This centers it vertically relative to the input */
+    top: 50%;
+    transform: translateY(-50%);
+    background: linear-gradient(to bottom right, var(--orange-500), var(--pink-500));
+    color: white;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 0.6rem;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.send-button:hover { filter: brightness(1.1); }
+.send-button:active { transform: translateY(-50%) scale(0.95); }
+.send-icon { width: 1.2rem; height: 1.2rem; }
+
+/* ==========================================================================
+    7. ANIMATIONS
+   ========================================================================== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-glow {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0px rgba(16, 185, 129, 0.4); }
+    50% { opacity: 0.5; box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+}
+
+#brainRankImg {
+    transition: opacity 0.3s ease-in-out;
+    height: 100%;
+    width: 100%;
+    /* Prevent layout shift if images are different sizes */
+    aspect-ratio: 1 / 1; 
+    object-fit: cover;
+}
+
+#brainTagline {
+    font-size: 1rem;
+}
+
+.brain-rot-section {
+    padding-top: 1rem;
+}
+
+.aura-shake-continuous {
+    animation: mason-shake 0.3s cubic-bezier(.36,.07,.19,.97) infinite;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+}
+
+@keyframes mason-shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(10px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+    40%, 60% { transform: translate3d(20px, 0, 0); }
+}
+
+.mason-glow {
+    box-shadow: inset 0 0 100px rgba(251, 146, 60, 0.5);
+    transition: box-shadow 0.3s ease;
+}

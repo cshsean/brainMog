@@ -1,0 +1,22 @@
+<!-- quiz-modal -->
+<div id="quiz-modal" class="fixed inset-0 bg-black/90 hidden backdrop-blur-md items-center justify-center p-4 z-50">
+    <div class="bg-[#2d2d2d] border border-orange-500/50 p-8 rounded-2xl max-w-md w-full shadow-2xl relative">
+        <button onclick="collapseQuiz()" class="absolute top-4 right-4 text-xs text-gray-500 hover:text-orange-400 transition underline">
+            Peek at Chat (Penalty)
+        </button>
+
+        <h2 class="text-xl font-bold text-orange-400 mb-2">🧠 Knowledge Check</h2>
+        <p class="text-gray-400 text-sm mb-6 border-b border-gray-700 pb-4">
+            Test on earlier concepts. (Latest message excluded)
+        </p>
+        
+        <div id="quiz-content">
+            <p id="quiz-question" class="mb-4 font-medium text-lg">Loading question...</p>
+            <div id="quiz-options" class="space-y-3"></div>
+        </div>
+    </div>
+</div>
+
+<button id="resume-quiz-btn" onclick="expandQuiz()" class="fixed bottom-10 right-10 bg-orange-600 text-white px-6 py-3 rounded-full shadow-2xl font-bold hidden animate-bounce z-40">
+    Resume Knowledge Check 🧠
+</button>
